@@ -49,3 +49,14 @@ export async function login(email, password) {
 }
 
 export const getMe = () => request("/me");
+export const getConversations = () => request("/conversations");
+
+export const getMessages = (conversationId) =>
+  request(`/conversations/${conversationId}/messages`);
+
+export const sendMessage = (conversationId, content) =>
+  request(`/conversations/${conversationId}/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content }),
+  });
