@@ -140,7 +140,7 @@ export default function CustomerPage() {
               {threadStatus === "loading" ? (
                 <p role="status">Loading messages…</p>
               ) : (
-                threadStatus === "ready" && <MessageList messages={messages} />
+                threadStatus === "ready" && <MessageList messages={messages} viewerRole="customer" />
               )}
 
               <MessageComposer onSend={handleSend} disabled={threadStatus === "loading"} />

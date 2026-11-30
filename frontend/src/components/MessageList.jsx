@@ -1,20 +1,20 @@
 import { useEffect, useRef } from "react";
 
-const SENDER_LABELS = {
-  customer: "You",
-  agent: "Agent",
-  assistant: "TRAVIS assistant",
+const LABELS = {
+  customer: { customer: "You", agent: "Agent", assistant: "TRAVIS assistant" },
+  agent: { customer: "Customer", agent: "You", assistant: "TRAVIS assistant" },
 };
 
-export default function MessageList({ messages }) {
+export default function MessageList({ messages, viewerRole = "customer" }) {
   const endRef = useRef(null);
+  const labels = LABELS[viewerRole];
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
 
   if (messages.length === 0) {
-    return <p>No messages yet. Write your first message below.</p>;
+    return <p>No messages yet.</p>;
   }
 
   return (
@@ -23,7 +23,7 @@ export default function MessageList({ messages }) {
         {messages.map((m) => (
           <li key={m.id} className="message">
             <p className="message-head">
-              <strong>{SENDER_LABELS[m.sender_type] || m.sender_type}</strong>
+              <strong>{labels[m.sender_type] || m.sender_type}</strong>
               <span className="meta"> · {new Date(m.created_at).toLocaleString()}</span>
             </p>
             <p className="message-body">{m.content}</p>

@@ -1,6 +1,12 @@
 import { useRef, useState } from "react";
 
-export default function MessageComposer({ onSend, disabled }) {
+export default function MessageComposer({
+  onSend,
+  disabled,
+  label = "Your message",
+  sendLabel = "Send message",
+  showMicrophone = true,
+}) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -28,7 +34,7 @@ export default function MessageComposer({ onSend, disabled }) {
 
   return (
     <form onSubmit={submit} className="composer" noValidate>
-      <label htmlFor="message-input">Your message</label>
+      <label htmlFor="message-input">{label}</label>
       <textarea
         id="message-input"
         ref={inputRef}
@@ -47,16 +53,18 @@ export default function MessageComposer({ onSend, disabled }) {
       )}
       <div className="actions">
         <button type="submit" className="button" disabled={disabled || sending}>
-          {sending ? "Sending…" : "Send message"}
+          {sending ? "Sending…" : sendLabel}
         </button>
-        <button
-          type="button"
-          className="button secondary"
-          disabled
-          aria-label="Voice input, not available yet"
-        >
-          Microphone (coming soon)
-        </button>
+        {showMicrophone && (
+          <button
+            type="button"
+            className="button secondary"
+            disabled
+            aria-label="Voice input, not available yet"
+          >
+            Microphone (coming soon)
+          </button>
+        )}
       </div>
     </form>
   );

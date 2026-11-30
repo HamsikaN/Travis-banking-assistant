@@ -22,6 +22,7 @@ class ConversationOut(BaseModel):
     status: str
     created_at: datetime
     updated_at: datetime
+    customer_name: str | None = None
 
 
 class MessageOut(BaseModel):
@@ -72,13 +73,19 @@ def list_conversations(
     profile_id = _profile_id(db, current_user)
     if profile_id is None:
         return []
-    query = select(Conversation).order_by(Conversation.updated_at.desc())
+    query = (
+        select(Conversation, Customer.display_name)
+        .join(Customer, Customer.id == Conversation.customer_id)
+        .order_by(Conversation.updated_at.desc())
+    )
     if current_user.role == "customer":
         query = query.where(Conversation.customer_id == profile_id)
     else:
         query = query.where(Conversation.assigned_agent_id == profile_id)
-    return db.scalars(query).all()
-
+    return [
+        ConversationOut.model_validate(conv).model_copy(update={"customer_name": name})
+        for conv, name in db.execute(query).all()
+    ]
 
 @router.get("/{conversation_id}", response_model=ConversationOut)
 def get_conversation(
