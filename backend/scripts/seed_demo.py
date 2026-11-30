@@ -36,7 +36,11 @@ def main():
         agent_user = get_or_create_user(db, "agent1@demo.test", "agent")
         if db.scalar(select(Agent).where(Agent.user_id == agent_user.id)) is None:
             db.add(Agent(user_id=agent_user.id, display_name="Demo Agent 1", agent_code="AGT-001"))
-
+        db.flush()
+        agent = db.scalar(select(Agent).where(Agent.user_id == agent_user.id))
+        cust1 = db.scalar(select(Customer).where(Customer.demo_customer_code == "CUST-001"))
+        conv1 = db.scalar(select(Conversation).where(Conversation.customer_id == cust1.id))
+        conv1.assigned_agent_id = agent.id
         db.commit()
         print("Demo data ready.")
     finally:
