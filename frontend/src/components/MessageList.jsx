@@ -21,7 +21,10 @@ export default function MessageList({ messages, viewerRole = "customer" }) {
     <div className="message-scroll" role="region" aria-label="Message history" tabIndex={0}>
       <ol className="messages">
         {messages.map((m) => (
-          <li key={m.id} className="message">
+          <li
+            key={m.id}
+            className={`message${m.sender_type === viewerRole ? " message--own" : ""}`}
+          >
             <p className="message-head">
               <strong>{labels[m.sender_type] || m.sender_type}</strong>
               <span className="meta"> · {new Date(m.created_at).toLocaleString()}</span>
