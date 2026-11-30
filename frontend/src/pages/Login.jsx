@@ -4,7 +4,9 @@ import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const [params] = useSearchParams();
-  const roleLabel = params.get("role") === "agent" ? "Agent" : "Customer";
+  const isAgent = params.get("role") === "agent";
+  const roleLabel = isAgent ? "Agent" : "Customer";
+  const otherRole = isAgent ? "customer" : "agent";
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -41,50 +43,58 @@ export default function Login() {
   };
 
   return (
-    <main className="container">
-      <h1>{roleLabel} Login</h1>
+    <div className="center-page">
+      <main className="auth-card">
+        <div className="orb small" aria-hidden="true" />
+        <h1>{roleLabel} Login</h1>
 
-      {formError && (
-        <p role="alert" className="error">
-          Error: {formError}
-        </p>
-      )}
+        {formError && (
+          <p role="alert" className="error auth-alert">
+            Error: {formError}
+          </p>
+        )}
 
-      <form onSubmit={onSubmit} noValidate>
-        <div className="field">
-          <label htmlFor="email">Email address</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={errors.email ? "true" : "false"}
-            aria-describedby={errors.email ? "email-error" : undefined}
-          />
-          {errors.email && <span id="email-error" className="error">Error: {errors.email}</span>}
+        <form onSubmit={onSubmit} noValidate>
+          <div className="field">
+            <label htmlFor="email">Email address</label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={errors.email ? "true" : "false"}
+              aria-describedby={errors.email ? "email-error" : undefined}
+            />
+            {errors.email && <span id="email-error" className="error">Error: {errors.email}</span>}
+          </div>
+
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={errors.password ? "true" : "false"}
+              aria-describedby={errors.password ? "password-error" : undefined}
+            />
+            {errors.password && <span id="password-error" className="error">Error: {errors.password}</span>}
+          </div>
+
+          <button type="submit" className="button" disabled={submitting}>
+            {submitting ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+
+        <div className="auth-links">
+          <Link to={`/login?role=${otherRole}`}>
+            Switch to {otherRole === "agent" ? "agent" : "customer"} login
+          </Link>
+          <Link to="/">Back to home</Link>
         </div>
-
-        <div className="field">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-invalid={errors.password ? "true" : "false"}
-            aria-describedby={errors.password ? "password-error" : undefined}
-          />
-          {errors.password && <span id="password-error" className="error">Error: {errors.password}</span>}
-        </div>
-
-        <button type="submit" className="button" disabled={submitting}>
-          {submitting ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
-
-      <p><Link to="/">Back to home</Link></p>
-    </main>
+      </main>
+    </div>
   );
 }

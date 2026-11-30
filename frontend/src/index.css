@@ -213,3 +213,76 @@ a { color: var(--accent-soft); }
 .dashboard-body { display: grid; grid-template-columns: 18rem 1fr; gap: 1.5rem; }
 @media (max-width: 48rem) { .dashboard-body { grid-template-columns: 1fr; } }
 aside .button { margin-top: 0.75rem; }
+/* ---------- Centered landing and login ---------- */
+.center-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.landing {
+  width: 100%;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.landing h1 {
+  margin: 1rem 0 0;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+}
+.tagline { margin: 0 0 1.25rem; color: var(--muted); font-size: 1.1rem; }
+
+.role-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.role-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: left;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(19, 19, 31, 0.85);
+  border: 2px solid var(--border-strong);
+  border-radius: 20px;
+}
+.role-card:hover { border-color: var(--accent-soft); background: var(--surface-2); }
+.role-title { font-size: 1.3rem; font-weight: 700; }
+.role-desc { color: var(--muted); }
+.role-cta { margin-top: auto; padding-top: 0.75rem; color: var(--accent-soft); font-weight: 600; }
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 0 60px rgba(124, 58, 237, 0.15);
+}
+.auth-card h1 { margin: 1rem 0 1.25rem; font-size: 1.6rem; font-weight: 400; }
+.auth-card form { text-align: left; }
+.auth-card form .button { width: 100%; margin-top: 0.5rem; }
+.auth-alert {
+  text-align: left;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--danger);
+  border-radius: 12px;
+}
+.auth-links { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; }
