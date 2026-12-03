@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.db.models import Agent, Conversation, Customer, Message, User
 from app.db.session import get_db
+from typing import Literal
 
 router = APIRouter(prefix="/conversations", tags=["conversations"])
 
@@ -131,3 +132,22 @@ def create_message(
     db.commit()
     db.refresh(message)
     return message
+class StatusIn(BaseModel):
+    status: Literal["open", "resolved"]
+
+
+@router.patch("/{conversation_id}/status", response_model=ConversationOut)
+def update_status(
+    conversation_id: uuid.UUID,
+    body: StatusIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if current_user.role != "agent":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only agents can change status")
+    conversation = get_accessible_conversation(db, current_user, conversation_id)
+    conversation.status = body.status
+    conversation.updated_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(conversation)
+    return conversation

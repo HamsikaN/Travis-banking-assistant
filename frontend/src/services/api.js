@@ -60,3 +60,9 @@ export const sendMessage = (conversationId, content) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ content }),
   });
+export const updateConversationStatus = (conversationId, status) =>
+  request(`/conversations/${conversationId}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
