@@ -1,0 +1,2366 @@
+{
+ "metadata": {
+  "experiment_id": "baseline_fixed200_no_overlap",
+  "timestamp": "2026-12-29T03:40:17.945181+00:00",
+  "git_commit": "b63744d",
+  "k": 5,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "similarity": "cosine (normalised vectors, inner product)",
+  "chunking": {
+   "tokens": 200,
+   "overlap": 0
+  },
+  "num_chunks": 196,
+  "documents": [
+   {
+    "filename": "unauthorised_transactions_2026.pdf",
+    "checksum": "3bad502ca7045e04fa0a875704f2a10680f1572b05954041da972dd6519e6b22",
+    "chunks": 52
+   },
+   {
+    "filename": "ombudsman_scheme_2026_faq.pdf",
+    "checksum": "db923b0fe96466e98510a151404c3022b5d8e3a48b51e304c142e354ba0dca66",
+    "chunks": 31
+   },
+   {
+    "filename": "beaware_fraud_booklet.pdf",
+    "checksum": "3f0392a28b4e2e4b06400d37929618844f56237845a9a160937b27cc4afd5ac7",
+    "chunks": 78
+   },
+   {
+    "filename": "travis_demo_bank_help_guide.pdf",
+    "checksum": "be5625693ef8134020bfe1b63f14ece730935a8062aad7f6212dd909506c3dd0",
+    "chunks": 35
+   }
+  ],
+  "eval_file_sha256": "d4adbb699d921023109be0693db078322799299bf034af414ec34bd44152854b",
+  "reranker": null
+ },
+ "overall": {
+  "questions": 45,
+  "hit_at_5": 0.956,
+  "precision_at_5": 0.462,
+  "recall_at_5": 0.939,
+  "mrr": 0.874
+ },
+ "by_category": {
+  "ambiguous": {
+   "questions": 2,
+   "hit_at_5": 1.0,
+   "precision_at_5": 0.3,
+   "recall_at_5": 1.0,
+   "mrr": 0.75
+  },
+  "multi_part": {
+   "questions": 2,
+   "hit_at_5": 1.0,
+   "precision_at_5": 0.6,
+   "recall_at_5": 0.625,
+   "mrr": 1.0
+  },
+  "paraphrase": {
+   "questions": 30,
+   "hit_at_5": 0.967,
+   "precision_at_5": 0.433,
+   "recall_at_5": 0.967,
+   "mrr": 0.861
+  },
+  "rbi_rules": {
+   "questions": 8,
+   "hit_at_5": 0.875,
+   "precision_at_5": 0.55,
+   "recall_at_5": 0.875,
+   "mrr": 0.875
+  },
+  "short": {
+   "questions": 3,
+   "hit_at_5": 1.0,
+   "precision_at_5": 0.533,
+   "recall_at_5": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "refusal": {
+  "unanswerable_questions": 6,
+  "correctly_refused": 3,
+  "answerable_questions": 45,
+  "wrongly_refused": 1,
+  "threshold": 0.4
+ },
+ "latency": {
+  "mean_search_ms": 11.1
+ },
+ "per_question": [
+  {
+   "question_id": "Q001",
+   "question": "I lost my card, what do I do?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.631,
+   "latency_ms": 13.9,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.631
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.612
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.573
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.55
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.508
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q002",
+   "question": "How do I deactivate my card?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.72,
+   "latency_ms": 9.0,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.72
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p30-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 30,
+     "score": 0.554
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.541
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.528
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.503
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q003",
+   "question": "block card",
+   "category": "short",
+   "answerable": true,
+   "top_score": 0.673,
+   "latency_ms": 8.0,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.673
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.616
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.565
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.538
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.495
+    }
+   ],
+   "hit": true,
+   "precision": 0.8,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q004",
+   "question": "My card got stolen yesterday",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.72,
+   "latency_ms": 7.6,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.72
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.609
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.552
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.488
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.486
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q005",
+   "question": "I want to freeze my card for a few days, can I undo it later?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.543,
+   "latency_ms": 9.5,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.543
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.427
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.419
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.406
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.384
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q006",
+   "question": "The ATM kept my card",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.673,
+   "latency_ms": 8.0,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.673
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.598
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.565
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.513
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.513
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q007",
+   "question": "How can I change my PIN?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.667,
+   "latency_ms": 9.4,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.667
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.498
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.446
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.439
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.419
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q008",
+   "question": "I forgot my PIN",
+   "category": "short",
+   "answerable": true,
+   "top_score": 0.521,
+   "latency_ms": 9.3,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.521
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.482
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p8-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 8,
+     "score": 0.472
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.441
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.407
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q009",
+   "question": "PIN blocked",
+   "category": "short",
+   "answerable": true,
+   "top_score": 0.515,
+   "latency_ms": 10.1,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.515
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.455
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p8-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 8,
+     "score": 0.451
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.435
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.416
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q010",
+   "question": "Why is my card not working?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.628,
+   "latency_ms": 8.6,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.628
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.498
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.467
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.453
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.415
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q011",
+   "question": "Contactless tap payment does not work",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.623,
+   "latency_ms": 8.8,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.623
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.407
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.382
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.374
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.36
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q012",
+   "question": "How do I turn off international transactions?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.478,
+   "latency_ms": 10.0,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p30-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 30,
+     "score": 0.478
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.452
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.389
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.381
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.374
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q013",
+   "question": "What is my daily ATM withdrawal limit?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.483,
+   "latency_ms": 8.9,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.483
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p8-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 8,
+     "score": 0.477
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.475
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.459
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.439
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q014",
+   "question": "When will my replacement card arrive?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.631,
+   "latency_ms": 9.5,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.631
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.507
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.468
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.464
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.441
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q015",
+   "question": "I never received my new card",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.605,
+   "latency_ms": 9.3,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.605
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.59
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.527
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.522
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.507
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q016",
+   "question": "How do I activate my card?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.601,
+   "latency_ms": 7.4,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.601
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.562
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.546
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.541
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.526
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q017",
+   "question": "My card expires next month, what should I do?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.569,
+   "latency_ms": 8.3,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.569
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.553
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.496
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.48
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.471
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q018",
+   "question": "Can I use Google Pay with my debit card?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.505,
+   "latency_ms": 9.1,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.505
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p35-c4",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 35,
+     "score": 0.483
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.455
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.376
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.362
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q019",
+   "question": "Why was my payment declined at the shop?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.478,
+   "latency_ms": 8.7,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.478
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.472
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.45
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.43
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.42
+    }
+   ],
+   "hit": true,
+   "precision": 0.8,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q020",
+   "question": "The ATM did not give cash but the money was cut from my account",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.696,
+   "latency_ms": 9.3,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.696
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.595
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.589
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.534
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.505
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q021",
+   "question": "The ATM gave me less money than I asked for",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.587,
+   "latency_ms": 11.2,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.587
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.58
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.493
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.467
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.432
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q022",
+   "question": "Why is my payment still pending?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.627,
+   "latency_ms": 11.6,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.627
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.437
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.429
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.418
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.415
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q023",
+   "question": "I see the same charge two times on my statement",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.371,
+   "latency_ms": 12.8,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.371
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p12-c3",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 12,
+     "score": 0.351
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.341
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.34
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.317
+    }
+   ],
+   "hit": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "rr": 0.0,
+   "false_refusal": true
+  },
+  {
+   "question_id": "Q024",
+   "question": "Where is my refund?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.65,
+   "latency_ms": 12.0,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.65
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.552
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.438
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p10-c3",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 10,
+     "score": 0.375
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p5-c3",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 5,
+     "score": 0.369
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q025",
+   "question": "My transfer failed but the money was deducted",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.558,
+   "latency_ms": 13.7,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.558
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.558
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.497
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p12-c3",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 12,
+     "score": 0.46
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.445
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q026",
+   "question": "How long does a NEFT transfer take?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.484,
+   "latency_ms": 12.6,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.484
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.452
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.44
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.383
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.346
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q027",
+   "question": "I sent money to the wrong person",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.453,
+   "latency_ms": 14.1,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p17-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 17,
+     "score": 0.453
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.445
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p19-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 19,
+     "score": 0.439
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.433
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p6-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 6,
+     "score": 0.424
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q028",
+   "question": "I forgot my internet banking password",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.686,
+   "latency_ms": 12.5,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.686
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p29-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 29,
+     "score": 0.551
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.506
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.46
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p31-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 31,
+     "score": 0.427
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q029",
+   "question": "My app login is locked",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.569,
+   "latency_ms": 11.9,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.569
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.413
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p28-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 28,
+     "score": 0.356
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.319
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p29-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 29,
+     "score": 0.305
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q030",
+   "question": "How do I change my phone number registered with the bank?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.639,
+   "latency_ms": 12.8,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.639
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.594
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.556
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.52
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.484
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q031",
+   "question": "How do I close my account?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.485,
+   "latency_ms": 11.5,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.485
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.39
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.368
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.342
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p31-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 31,
+     "score": 0.333
+    }
+   ],
+   "hit": true,
+   "precision": 0.6,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q032",
+   "question": "I lost my phone and I am worried about my bank app",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.599,
+   "latency_ms": 9.4,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.599
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.566
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.529
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p11-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 11,
+     "score": 0.445
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p8-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 8,
+     "score": 0.437
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q033",
+   "question": "How much do I pay for withdrawing cash at another bank's ATM?",
+   "category": "paraphrase",
+   "answerable": true,
+   "top_score": 0.508,
+   "latency_ms": 10.3,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.508
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.458
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p8-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 8,
+     "score": 0.457
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.457
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.437
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q034",
+   "question": "I lost my card and I think someone used it. What should I do and who pays for it?",
+   "category": "multi_part",
+   "answerable": true,
+   "top_score": 0.584,
+   "latency_ms": 12.5,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.584
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.541
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p5-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 5,
+     "score": 0.511
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.51
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.476
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 0.25,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q035",
+   "question": "How do I block my card and get a new one?",
+   "category": "multi_part",
+   "answerable": true,
+   "top_score": 0.688,
+   "latency_ms": 10.2,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.688
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.656
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.61
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.595
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.545
+    }
+   ],
+   "hit": true,
+   "precision": 0.8,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q036",
+   "question": "It is not working",
+   "category": "ambiguous",
+   "answerable": true,
+   "top_score": 0.471,
+   "latency_ms": 9.3,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.471
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.27
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.267
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p11-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 11,
+     "score": 0.247
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.245
+    }
+   ],
+   "hit": true,
+   "precision": 0.2,
+   "recall": 1.0,
+   "rr": 0.5,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q037",
+   "question": "I have a problem with my payment",
+   "category": "ambiguous",
+   "answerable": true,
+   "top_score": 0.492,
+   "latency_ms": 11.0,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.492
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.483
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.481
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.464
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.457
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q038",
+   "question": "Who is responsible for money lost in an unauthorised transaction?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.534,
+   "latency_ms": 13.1,
+   "retrieved": [
+    {
+     "chunk_id": "unauthorised_transactions_2026-p6-c4",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 6,
+     "score": 0.534
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p8-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 8,
+     "score": 0.499
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p7-c3",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 7,
+     "score": 0.467
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p19-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 19,
+     "score": 0.466
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p19-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 19,
+     "score": 0.454
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q039",
+   "question": "How many days do I have to report an unauthorised transaction?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.489,
+   "latency_ms": 13.3,
+   "retrieved": [
+    {
+     "chunk_id": "unauthorised_transactions_2026-p7-c3",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 7,
+     "score": 0.489
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p7-c2",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 7,
+     "score": 0.462
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.449
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.411
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p4-c2",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 4,
+     "score": 0.411
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q040",
+   "question": "How do I file a complaint with the RBI Ombudsman?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.788,
+   "latency_ms": 14.5,
+   "retrieved": [
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p8-c1",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 8,
+     "score": 0.788
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p7-c3",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 7,
+     "score": 0.74
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p10-c2",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 10,
+     "score": 0.733
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p2-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 2,
+     "score": 0.729
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p9-c1",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 9,
+     "score": 0.723
+    }
+   ],
+   "hit": true,
+   "precision": 0.8,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q041",
+   "question": "What is the time limit for approaching the RBI Ombudsman?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.618,
+   "latency_ms": 14.4,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p39-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 39,
+     "score": 0.618
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p38-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 38,
+     "score": 0.617
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p17-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 17,
+     "score": 0.616
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p36-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 36,
+     "score": 0.612
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p37-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 37,
+     "score": 0.611
+    }
+   ],
+   "hit": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "rr": 0.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q042",
+   "question": "How do fraudsters use fake loan apps?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.761,
+   "latency_ms": 13.3,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p21-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 21,
+     "score": 0.761
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p24-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 24,
+     "score": 0.757
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p22-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 22,
+     "score": 0.646
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p22-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 22,
+     "score": 0.632
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p4-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 4,
+     "score": 0.613
+    }
+   ],
+   "hit": true,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q043",
+   "question": "What are money mules?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.71,
+   "latency_ms": 13.8,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p19-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 19,
+     "score": 0.71
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p36-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 36,
+     "score": 0.571
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p25-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 25,
+     "score": 0.355
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p19-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 19,
+     "score": 0.35
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p4-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 4,
+     "score": 0.338
+    }
+   ],
+   "hit": true,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q044",
+   "question": "Do I need to enter my PIN to receive money?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.718,
+   "latency_ms": 13.4,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p8-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 8,
+     "score": 0.718
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.497
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c2",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.485
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.463
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p2-c4",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 2,
+     "score": 0.458
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q045",
+   "question": "What should I check on an ATM before inserting my card?",
+   "category": "rbi_rules",
+   "answerable": true,
+   "top_score": 0.605,
+   "latency_ms": 13.0,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p10-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 10,
+     "score": 0.605
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p30-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 30,
+     "score": 0.517
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p1-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 1,
+     "score": 0.513
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.491
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.471
+    }
+   ],
+   "hit": true,
+   "precision": 0.4,
+   "recall": 1.0,
+   "rr": 1.0,
+   "false_refusal": false
+  },
+  {
+   "question_id": "Q046",
+   "question": "What is the interest rate on a home loan?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.373,
+   "latency_ms": 12.3,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p21-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 21,
+     "score": 0.373
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p32-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 32,
+     "score": 0.361
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p21-c4",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 21,
+     "score": 0.304
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p22-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 22,
+     "score": 0.286
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p24-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 24,
+     "score": 0.251
+    }
+   ],
+   "correct_refusal": true
+  },
+  {
+   "question_id": "Q047",
+   "question": "How do I apply for a credit card?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.507,
+   "latency_ms": 12.2,
+   "retrieved": [
+    {
+     "chunk_id": "beaware_fraud_booklet-p35-c3",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 35,
+     "score": 0.507
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.461
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p31-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 31,
+     "score": 0.455
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.454
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p3-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 3,
+     "score": 0.434
+    }
+   ],
+   "correct_refusal": false
+  },
+  {
+   "question_id": "Q048",
+   "question": "What is the current gold price?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.279,
+   "latency_ms": 13.1,
+   "retrieved": [
+    {
+     "chunk_id": "unauthorised_transactions_2026-p12-c1",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 12,
+     "score": 0.279
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p8-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 8,
+     "score": 0.247
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p1-c3",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 1,
+     "score": 0.243
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p11-c1",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 11,
+     "score": 0.237
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p6-c1",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 6,
+     "score": 0.234
+    }
+   ],
+   "correct_refusal": true
+  },
+  {
+   "question_id": "Q049",
+   "question": "Can you tell me my account balance?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.532,
+   "latency_ms": 10.1,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.532
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p9-c4",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 9,
+     "score": 0.383
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p7-c1",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 7,
+     "score": 0.378
+    },
+    {
+     "chunk_id": "unauthorised_transactions_2026-p10-c2",
+     "filename": "unauthorised_transactions_2026.pdf",
+     "page": 10,
+     "score": 0.363
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.362
+    }
+   ],
+   "correct_refusal": false
+  },
+  {
+   "question_id": "Q050",
+   "question": "How do I buy a mutual fund through the app?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.439,
+   "latency_ms": 10.6,
+   "retrieved": [
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p2-c4",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 2,
+     "score": 0.439
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p8-c2",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 8,
+     "score": 0.404
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p4-c5",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 4,
+     "score": 0.375
+    },
+    {
+     "chunk_id": "travis_demo_bank_help_guide-p6-c3",
+     "filename": "travis_demo_bank_help_guide.pdf",
+     "page": 6,
+     "score": 0.359
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p10-c3",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 10,
+     "score": 0.351
+    }
+   ],
+   "correct_refusal": false
+  },
+  {
+   "question_id": "Q051",
+   "question": "What are the opening hours of the Hyderabad branch?",
+   "category": "unanswerable",
+   "answerable": false,
+   "top_score": 0.393,
+   "latency_ms": 14.7,
+   "retrieved": [
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p3-c2",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 3,
+     "score": 0.393
+    },
+    {
+     "chunk_id": "ombudsman_scheme_2026_faq-p2-c3",
+     "filename": "ombudsman_scheme_2026_faq.pdf",
+     "page": 2,
+     "score": 0.393
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p17-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 17,
+     "score": 0.383
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p38-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 38,
+     "score": 0.381
+    },
+    {
+     "chunk_id": "beaware_fraud_booklet-p21-c1",
+     "filename": "beaware_fraud_booklet.pdf",
+     "page": 21,
+     "score": 0.38
+    }
+   ],
+   "correct_refusal": true
+  }
+ ]
+}
